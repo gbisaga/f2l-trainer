@@ -1,4 +1,5 @@
 import { cases } from './f2l-cases.ts'
+import { createCasePreview } from './case-preview'
 
 // Membership follows the category on each SpeedCubeDB F2L case.
 const groups = [
@@ -29,6 +30,7 @@ export function initializeCaseSelection(onCountChanged: (count: number) => void)
   const count = dialog.querySelector('#enabled-count')!
   const options = dialog.querySelector('#case-options')!
   const selected = loadSelection()
+  const attachPreview = createCasePreview(dialog)
 
   function setSelected(numbers: readonly number[], checked: boolean) {
     for (const number of numbers) {
@@ -62,6 +64,7 @@ export function initializeCaseSelection(onCountChanged: (count: number) => void)
       const label = document.createElement('label')
       label.append(checkbox, `F2L ${number}`)
       children.append(label)
+      attachPreview(label, checkbox, number)
       return checkbox
     })
     details.append(summary, children)

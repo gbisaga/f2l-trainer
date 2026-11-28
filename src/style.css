@@ -98,6 +98,16 @@ button:disabled { opacity: 0.55; cursor: default; }
 .case-category summary { font-size: 1rem; }
 .case-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: 0.4rem; margin-top: 0.5rem; }
 .case-options label { display: flex; align-items: center; gap: 0.3rem; }
+.case-preview {
+  position: fixed;
+  z-index: 1;
+  padding: 0.25rem;
+  background: #263547;
+  border: 1px solid #536a80;
+  border-radius: 0.45rem;
+  pointer-events: none;
+}
+.case-preview canvas { display: block; width: 6.25rem; height: 6.25rem; }
 #case-selection input[type="checkbox"] { margin: 0.25rem 0 0; width: 1rem; height: 1rem; accent-color: #83e5c1; }
 .case-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .case-footer a { color: #83e5c1; font-size: 0.875rem; }
