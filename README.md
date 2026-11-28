@@ -50,7 +50,7 @@ The [SpeedCubeDB F2L library](https://www.speedcubedb.com/a/3x3/F2L) defines the
 
 For the default grip, connect with your cube’s **yellow center on top** and **green center facing you**. To calibrate a different grip, choose which center you want on top and which you want facing you. Turn each of those faces once to see the ID your cube reports under **Last physical face turn**. Select those IDs in the calibration controls, hold the cube in the chosen grip, and select **Reset Gyro** once gyro readings arrive.
 
-Calibration maps all six physical faces to virtual faces. When you rotate the whole cube, each physical face still turns its mapped virtual face as it moves around the screen. Reset Gyro preserves the scramble and timers. Reset Virtual Cube preserves the mapping and view. The Bluetooth adapter keeps facelet events as log markers and discards the sticker payload.
+Calibration maps all six physical faces to virtual faces. When you rotate the whole cube, each physical face still turns its mapped virtual face as it moves around the screen. Reset Gyro preserves the scramble and timers. Reset Virtual Cube preserves the mapping and view. **Recent events** displays facelet snapshots for debugging. Uncheck **Show gyro events** to see the latest 20 non-gyro events while the view continues to follow your cube.
 
 ## Test with your cube
 

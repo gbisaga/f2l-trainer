@@ -42,6 +42,7 @@ const total = document.querySelector('#total')!
 const axes = ['x', 'y', 'z', 'w'].map(axis => document.getElementById(axis)!)
 const log = document.querySelector('#log')!
 const recentEvents = document.querySelector<HTMLDetailsElement>('#recent-events')!
+const showGyroEvents = document.querySelector<HTMLInputElement>('#show-gyro-events')!
 const empty = document.querySelector<HTMLElement>('#empty')!
 const newCase = document.querySelector<HTMLButtonElement>('#new-case')!
 const retryCase = document.querySelector<HTMLButtonElement>('#retry-case')!
@@ -90,18 +91,28 @@ function createLogRow(entry: (typeof state.recent)[number]) {
   time.dateTime = entry.receivedAt.toISOString()
   time.textContent = entry.receivedAt.toLocaleTimeString()
   row.append(time, entry.text)
+  if (entry.details) {
+    const details = document.createElement('code')
+    details.className = 'event-details'
+    details.textContent = entry.details
+    row.append(details)
+  }
   return row
 }
 
-recentEvents.addEventListener('toggle', () => {
+function refreshEventLog() {
   if (!recentEvents.open) {
     log.replaceChildren()
     return
   }
   total.textContent = String(state.total)
-  empty.hidden = state.recent.length > 0
-  log.replaceChildren(...state.recent.map(createLogRow))
-})
+  const entries = showGyroEvents.checked ? state.recent : state.recentWithoutGyro
+  empty.hidden = entries.length > 0
+  log.replaceChildren(...entries.map(createLogRow))
+}
+
+recentEvents.addEventListener('toggle', refreshEventLog)
+showGyroEvents.addEventListener('change', refreshEventLog)
 
 let cubeView: ReturnType<typeof createCubeView> | undefined
 try {
@@ -391,6 +402,7 @@ form.addEventListener('submit', event => {
 
       if (!recentEvents.open) return
       total.textContent = String(state.total)
+      if (event.type === 'GYRO' && !showGyroEvents.checked) return
       empty.hidden = true
       log.prepend(createLogRow(entry))
       if (log.childElementCount > logLimit) log.lastElementChild?.remove()
