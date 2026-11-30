@@ -32,6 +32,11 @@ export async function connectCube(mac: string, listener: CubeListener) {
         listener.onError(error)
       },
     })
+    if (cube.capabilities.battery) {
+      void cube.sendCommand({ type: 'REQUEST_BATTERY' }).catch(() => {
+        // Battery reporting is optional and can fail independently of cube input.
+      })
+    }
   } catch (error) {
     listener.onError(error)
   }

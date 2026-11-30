@@ -10,7 +10,10 @@
       <header class="connection">
         <div>
           <h1>F2L Trainer</h1>
-          <p id="status" role="status">Disconnected</p>
+          <div class="connection-status">
+            <p id="status" role="status">Disconnected</p>
+            <p id="battery-level" hidden></p>
+          </div>
         </div>
         <form id="connect">
           <label>Cube MAC address (optional)

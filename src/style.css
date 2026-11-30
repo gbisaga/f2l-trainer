@@ -30,7 +30,8 @@ section, details {
 
 form { align-items: end; }
 .connection { padding: 0 0.15rem 0.75rem; gap: 0.65rem; }
-.connection #status { margin-top: 0.2rem; font-size: 0.875rem; }
+.connection-status { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
+.connection-status p { margin-top: 0.2rem; font-size: 0.875rem; }
 #connect { gap: 0.55rem; }
 #connect label { gap: 0.2rem; }
 .mac-help { flex-basis: 100%; border-top: 1px solid #2c4054; padding-top: 1rem; }

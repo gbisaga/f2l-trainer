@@ -21,6 +21,7 @@ const training = new TrainingSession(virtualCube)
 let calibration = createFaceCalibration('D', 'F')!
 const orientation = new CubeOrientation(calibration.physicalToVirtual)
 const status = document.querySelector('#status')!
+const batteryLevel = document.querySelector<HTMLElement>('#battery-level')!
 const form = document.querySelector<HTMLFormElement>('#connect')!
 const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!
 const disconnect = document.querySelector<HTMLButtonElement>('#disconnect')!
@@ -285,7 +286,10 @@ function setConnection(message: string, busy = false) {
   button.disabled = busy || !supportsBluetooth
   mac.disabled = button.disabled
   disconnect.hidden = !disconnectCube
-  if (!disconnectCube) resetGyro.disabled = true
+  if (!disconnectCube) {
+    resetGyro.disabled = true
+    batteryLevel.hidden = true
+  }
   debug.changed()
 }
 
@@ -370,6 +374,11 @@ form.addEventListener('submit', event => {
     },
     onEvent: event => {
       const entry = recordEvent(state, event)
+      if (event.type === 'BATTERY' && disconnectCube &&
+          event.batteryLevel >= 0 && event.batteryLevel <= 100) {
+        batteryLevel.textContent = `Battery ${Math.round(event.batteryLevel)}%`
+        batteryLevel.hidden = false
+      }
       if (event.type === 'MOVE') {
         const receivedAt = performance.now()
         const mappedMove = calibration.mapMove(event.move)
